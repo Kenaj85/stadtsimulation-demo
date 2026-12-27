@@ -2,6 +2,8 @@
 
 **Drei kleine Städte, an die man sich erinnert, obwohl es sie noch nicht gibt.**
 
+[![Marktplatz mit Rathaus an einem Herbstabend](vorschau.jpg)](https://kenaj85.github.io/stadtsimulation-demo/)
+
 [Hineingehen](https://kenaj85.github.io/stadtsimulation-demo/)
 
 Morgens kräht der Hahn. In der Backstube wird schon gearbeitet, auf dem Markt kennt man sich, und abends geht hinter den Fenstern das Licht an. So war es früher, sagt man. Hier fährt dazu ein Bus im Ring, der Strom ersetzt Öl und Gas, und die Verwaltung lässt sich von Maschinen helfen.
