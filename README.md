@@ -26,6 +26,8 @@ Gesucht wird kein Utopia, gesucht werden Regeln, die auch schlechte Jahre übers
 
 Die Städte sind auch Kulisse. In ihren Straßen entstehen Kurzfilme, bei denen Kamera, Licht und Schnitt aus Code bestehen. Einer davon: [„Der Keks“](https://kenaj85.github.io/stadtsimulation-demo/keks/), 71 Sekunden Winterabend. Und sie sind nie fertig: Häuser, Geschichten und Regeln kommen hinzu, und was sich nicht bewährt, fliegt wieder raus.
 
+[![Der Keks: ein Bote fährt am Winterabend einen riesigen Keks im Lastenrad](keks/titelbild.jpg)](https://kenaj85.github.io/stadtsimulation-demo/keks/)
+
 ## Gut zu wissen
 
 Alles Gezeigte ist erfunden. Die Zahlen dahinter haben eine Quelle oder heißen offen „Annahme“. Das Ergebnis ist ein Modell, keine Vorhersage.
