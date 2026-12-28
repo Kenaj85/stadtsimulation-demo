@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Die Dose</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Eine Keksdose gibt man nicht leer zurück. Felix bringt sie gefüllt ins Lichterhaus. Dann geht das Licht aus. Ein kurzer Film aus der Stadtsimulation.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kenaj85.github.io/stadtsimulation-demo/film/winter3/">
+<meta property="og:title" content="Die Dose">
+<meta property="og:description" content="Eine Keksdose gibt man nicht leer zurück. Felix bringt sie gefüllt ins Lichterhaus. Dann geht das Licht aus.">
+<meta property="og:image" content="https://kenaj85.github.io/stadtsimulation-demo/film/winter3/titelbild.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../barlow-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html{background:#131d33;color:#fbeccb}
+body{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:1180px;margin:auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font:400 18px/1.5 Barlow,system-ui,sans-serif}
+h1{font-weight:600;font-size:clamp(34px,7vw,60px);line-height:1}
+video{display:block;width:min(100%,calc(66svh*16/9));aspect-ratio:16/9;background:#000;object-fit:cover;border-radius:10px}
+body.hoch video{width:min(100%,calc(54svh*9/16));aspect-ratio:9/16}
+#fehlt{color:#ffd21f;font-weight:600}
+a{color:#ffd21f;font-weight:600;display:inline-block;padding:10px 0;text-underline-offset:4px}
+.reihe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.mehr{font-size:16px;gap:0 18px}.mehr span{opacity:.75}
+button{font:600 18px/1 Barlow,system-ui,sans-serif;color:#131d33;background:#ffd21f;border:0;border-radius:10px;min-height:48px;padding:0 22px;cursor:pointer}
+button.leise{background:none;color:#fbeccb;box-shadow:inset 0 0 0 2px #fbeccb88}
+button:active{transform:translateY(1px)}
+video:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+button:focus-visible{outline-color:#fbeccb}
+/* Telefon quer: Film links in voller Höhe, alles andere daneben; nichts muss gescrollt werden */
+@media (orientation:landscape) and (max-height:560px){
+body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:auto;align-content:center;gap:6px 20px;max-width:none;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));font-size:16px}
+video,body.hoch video{grid-column:1;grid-row:1/6;align-self:center}
+video{width:min(calc((100svh - 24px)*16/9),calc(100vw - 300px))}
+body.hoch video{width:calc((100svh - 24px)*9/16)}
+h1{font-size:26px}.mehr,.ort{display:none}p{line-height:1.35}
+button{min-height:44px;font-size:16px;padding:0 16px}
+}
+</style>
+</head>
+<body>
+<h1>Die Dose</h1>
+<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Die Dose, ein Kurzfilm mit Ton"></video>
+<p id="fehlt" hidden>Dieser Film wird gerade neu gedreht. Er läuft hier, sobald er fertig ist.</p>
+<p class="reihe"><button id="teilen" type="button">Teilen</button><button id="dreh" class="leise" type="button">Hochformat</button><a href="../../">Die Stadt besuchen</a></p>
+<p>Eine Keksdose gibt man nicht leer zurück. Felix bringt sie gefüllt ins Lichterhaus. Dann geht das Licht aus. <span class="ort">Gedreht in einer Stadt, die nur im Rechner steht.</span></p>
+<p class="reihe mehr"><span>Mehr aus der Stadt:</span> <a href="../fruehling/">Es klopft</a> <a href="../sommer/">Eine Zwiebel</a> <a href="../winter/">Der Keks</a> <a href="../winter2/">Der Keks-Mann</a></p>
+<script>
+// Hochkant gehalten läuft die Hochkant-Fassung mit Untertiteln, sonst die breite. Der Knopf wechselt und behält die Stelle im Film.
+const film = document.querySelector("video"), dreh = document.getElementById("dreh"), fehlt = document.getElementById("fehlt"), lage = matchMedia("(orientation:portrait)");
+function zeige(hoch) {
+  const t = film.currentTime, lief = !film.paused;
+  document.body.classList.toggle("hoch", hoch); dreh.textContent = hoch ? "Querformat" : "Hochformat"; fehlt.hidden = true; film.controls = true;
+  film.src = "../winter3" + (hoch ? "-hoch" : "") + ".mp4";
+  film.onloadedmetadata = () => { if (t && t < film.duration - 1) film.currentTime = t; if (lief) film.play().catch(() => {}); };
+}
+film.onerror = () => { fehlt.hidden = false; film.controls = false; film.removeAttribute("src"); film.load(); };
+lage.onchange = () => zeige(lage.matches);
+dreh.onclick = () => { lage.onchange = null; zeige(!document.body.classList.contains("hoch")); };
+zeige(lage.matches);
+// Teilt die Adresse dieser Seite: über das Teilen-Blatt des Geräts, sonst landet sie in der Zwischenablage.
+const knopf = document.getElementById("teilen"), adresse = "https://kenaj85.github.io/stadtsimulation-demo/film/winter3/";
+knopf.onclick = async () => {
+  try {
+    if (navigator.share) { await navigator.share({ title: "Die Dose", text: "Eine Keksdose gibt man nicht leer zurück. Felix bringt sie gefüllt ins Lichterhaus. Dann geht das Licht aus.", url: adresse }); return; }
+    await navigator.clipboard.writeText(adresse); knopf.textContent = "Link kopiert";
+  } catch (e) { if (e.name === "AbortError") return; prompt("Link zum Kopieren:", adresse); return; }
+  setTimeout(() => { knopf.textContent = "Teilen"; }, 2400);
+};
+</script>
+</body>
+</html>
