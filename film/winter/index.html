@@ -49,7 +49,7 @@ button{min-height:44px;font-size:16px;padding:0 16px}
 </head>
 <body>
 <h1>Der Keks</h1>
-<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Der Keks, ein Kurzfilm mit Ton"></video>
+<video controls preload="metadata" poster="poster.jpg" aria-label="Der Keks, ein Kurzfilm mit Ton"></video>
 <p id="fehlt" hidden>Dieser Film wird gerade neu gedreht. Er läuft hier, sobald er fertig ist.</p>
 <p class="reihe"><button id="teilen" type="button">Teilen</button><button id="dreh" class="leise" type="button">Hochformat</button><a href="../../">Die Stadt besuchen</a></p>
 <p>Felix bringt vier Pizzen ans Ende der Lichterstraße und fährt mit einem Keks zurück. <span class="ort">Gedreht in einer Stadt, die nur im Rechner steht.</span></p>
@@ -67,6 +67,12 @@ film.onerror = () => { fehlt.hidden = false; film.controls = false; film.removeA
 lage.onchange = () => zeige(lage.matches);
 dreh.onclick = () => { lage.onchange = null; zeige(!document.body.classList.contains("hoch")); };
 zeige(lage.matches);
+// Der Film füllt beim Start den ganzen Bildschirm und gibt ihn am Ende von selbst zurück. Am iPhone kann das nur das Video selbst; lehnt der Browser ab, läuft der Film im Fenster.
+const voll = (an) => { try {
+  if (an) { if (document.fullscreenElement || film.webkitDisplayingFullscreen) return; if (film.requestFullscreen) film.requestFullscreen().catch(() => { try { film.webkitEnterFullscreen?.(); } catch (e) {} }); else film.webkitEnterFullscreen?.(); }
+  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (film.webkitDisplayingFullscreen) film.webkitExitFullscreen?.();
+} catch (e) {} };
+film.onplay = () => voll(true); film.onended = () => voll(false);
 // Teilt die Adresse dieser Seite: über das Teilen-Blatt des Geräts, sonst landet sie in der Zwischenablage.
 const knopf = document.getElementById("teilen"), adresse = "https://kenaj85.github.io/stadtsimulation-demo/film/winter/";
 knopf.onclick = async () => {
