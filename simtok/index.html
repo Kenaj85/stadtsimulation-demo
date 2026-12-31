@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://kenaj85.github.io/stadtsimulation-demo/simtok/">
 <meta property="og:title" content="SimTok"><meta property="og:description" content="Kurze Filme aus einer Stadt, die nur im Rechner steht. Einer geht noch.">
 <meta property="og:image" content="https://kenaj85.github.io/stadtsimulation-demo/simtok/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="modulepreload" href="../gedaechtnis.js"><link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -183,6 +183,7 @@ const lies=()=>{if(still){still=false;return}const h=location.hash.slice(1)||doc
 tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.t};t.onkeydown=(e)=>{const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(j===undefined)return;e.preventDefault();const z=tabs[(j+tabs.length)%tabs.length];z.focus();z.click()}});
 id('m-kacheln').onclick=()=>{location.hash='kacheln'};id('m-simtok').onclick=()=>oeffne('',true);id('m-kino').onclick=()=>{location.hash=tabs[0].dataset.t};
 const los=()=>{const o=weiss('ordnung','neu');zeige('kacheln');ordne(['neu','wer','zeit'].includes(o)?o:'neu');addEventListener('hashchange',lies);lies()};
-if(BASIS)import('../gedaechtnis.js').then(m=>{G=m.gedaechtnis();M=m}).catch(()=>{}).then(los);else los()
+// Höchstens 1,5 s warten: Die Filme belegen sonst alle Leitungen, und SimTok bliebe leer
+if(BASIS)Promise.race([import('../gedaechtnis.js').then(m=>{G=m.gedaechtnis();M=m}).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]).then(los);else los()
 }</script>
 </body></html>
