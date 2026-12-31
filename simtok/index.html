@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de" data-basis="../film/" data-start="simtok"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimTok</title>
+<meta name="description" content="Kurze Filme aus einer Stadt, die nur im Rechner steht.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kenaj85.github.io/stadtsimulation-demo/simtok/">
+<meta property="og:title" content="SimTok"><meta property="og:description" content="Kurze Filme aus einer Stadt, die nur im Rechner steht. Einer geht noch.">
+<meta property="og:image" content="https://kenaj85.github.io/stadtsimulation-demo/simtok/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Figtree:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.kacheln{background:light-dark(#fff8e4,#101a15);color:light-dark(#1b2a22,#f5efdf)}
+body.im-winter,#winter{background:#16233f;color:#fbeccb}
+header{padding:clamp(20px,4vw,48px) 16px 0}
+header>div,section>div{max-width:1180px;margin:auto}
+section{padding:clamp(20px,4vw,48px) 16px clamp(28px,5vw,64px)}
+h1,h2{font-family:Bitter,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);margin-bottom:20px}
+h2{font-size:clamp(30px,4.4vw,44px)}
+.tabs{display:flex;gap:clamp(16px,4vw,32px);border-bottom:2px solid color-mix(in srgb,currentColor 30%,transparent)}
+.tabs button{border:0;border-radius:0;margin-bottom:-2px;padding:10px 0;font-size:clamp(17px,2.4vw,20px);border-bottom:4px solid transparent;opacity:.75}
+.tabs button[aria-selected=true]{opacity:1;border-bottom-color:currentColor}
+.kopf{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+p{margin:0}.kopf p{font-weight:600}
+.stand{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:14px;font-size:16px;font-variant-numeric:tabular-nums}
+.stand time{font-weight:600;white-space:nowrap}
+.sota{display:inline-block;margin-left:4px;padding:1px 10px;border:2px solid currentColor;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.wahl{display:flex;gap:8px;margin-bottom:14px}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;opacity:.7}
+button[aria-pressed=true]{opacity:1;background:color-mix(in srgb,currentColor 16%,transparent)}
+button:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#111}
+video.hoch{aspect-ratio:9/16;width:min(100%,calc(82vh*9/16));margin:0 auto}
+#makingof{background:#2a1f3d}
+#winter2{background:#1d2c4d}
+#winter3{background:#0f1a30}
+body.im-fruehling,#fruehling{background:light-dark(#dcebb4,#1c2a12);color:light-dark(#22310f,#e2f0c4)}
+body.im-sommer,#sommer{background:light-dark(#f6c453,#3a2606);color:light-dark(#3a2405,#ffe3a3)}
+body.im-werbung,section[data-art=werbung]{background:light-dark(#ecb93c,#3b2c05);color:light-dark(#16261f,#ffe9ad)}
+.kopfzeile{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.kopfzeile h1{margin:0}.modus{display:flex;flex-wrap:wrap;gap:8px}
+.modus button{padding:10px 18px;opacity:1}.modus button[aria-pressed=true]{background:currentColor}.modus button[aria-pressed=true] span{filter:invert(1) grayscale(1) contrast(9)}
+.modus .tokstart{background:#ecb93c;color:#16261f;border-color:#16261f}
+#kachelwand{padding:0 16px clamp(28px,5vw,64px)}#kachelwand>div{max-width:1180px;margin:auto}
+.ordnung{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.ordnung span{font-weight:600;margin-right:4px}
+.gruppe{display:flex;align-items:center;gap:14px;margin:26px 0 14px}.gruppe img{width:64px;height:64px;border-radius:50%}.gruppe h2{font-size:clamp(25px,3.4vw,34px)}.gruppe p{font-size:16px}
+.wand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:14px;margin-top:14px}
+.wand button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#16261f;color:#fff}
+.wand button:focus-visible{outline:4px solid #ecb93c;outline-offset:3px}
+.wand img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .25s}.wand button:hover img{scale:1.04}
+.wand div{position:absolute;inset:auto 0 0;padding:56px 12px 12px;background:linear-gradient(transparent,#0009 45%,#000d)}
+.wand b{display:block;font:700 clamp(19px,2.4vw,23px)/1.1 Bitter,Georgia,serif}.wand span{display:block;font-size:14px;line-height:1.35;margin-top:4px}
+.wand i{position:absolute;top:10px;right:10px;font:600 14px/1 Figtree,sans-serif;background:#000a;border-radius:6px;padding:5px 7px}
+.wand em{position:absolute;top:10px;left:10px;font:600 14px/1 Figtree,sans-serif;background:#ecb93c;color:#16261f;border-radius:6px;padding:5px 7px}
+#simtok{position:fixed;inset:0;background:#07100c;color:#fff;z-index:9}
+#band{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}#band::-webkit-scrollbar{display:none}
+.blatt{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.rahmen{position:relative;height:100%;width:min(100%,calc(100dvh*9/16));margin:auto}
+.film{position:relative;width:100%;aspect-ratio:9/16;max-height:100%;margin:auto;overflow:hidden}
+.film img,.film video,.film video.hoch{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;background:none}
+.unten{position:absolute;inset:auto 0 0;padding:70px 14px 22px;background:linear-gradient(transparent,#000a 40%,#000d);pointer-events:none}
+.unten .wer{display:flex;align-items:center;gap:10px;font-weight:600}.unten .wer img{width:38px;height:38px;border-radius:50%;border:2px solid #fff}
+.unten h2{font-size:23px;margin:5px 0 2px}.unten p{font-size:15px;line-height:1.35}.unten .wort{min-height:21px;margin-top:4px;color:#ffe29a}
+.schild{display:inline-block;background:#ecb93c;color:#16261f;font-weight:600;font-size:14px;border-radius:5px;padding:2px 8px}
+.leiste{position:absolute;right:8px;top:27%;display:grid;gap:10px;z-index:2}
+.leiste button,#tonan{border:0;opacity:1;background:#000a;color:#fff;width:48px;height:48px;padding:0;display:grid;place-items:center}
+.leiste svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.leiste [aria-pressed=true]{color:#ff6b5e}.leiste [aria-pressed=true] svg{fill:currentColor}
+#tonan{position:absolute;z-index:3;left:50%;top:16px;translate:-50% 0;width:auto;padding:0 20px;background:#ecb93c;color:#16261f;font-size:17px}
+#balken{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:0;background:#ecb93c}
+#sagt{position:absolute;z-index:4;left:50%;bottom:26%;translate:-50% 0;background:#fff;color:#16261f;font-weight:600;border-radius:999px;padding:9px 18px;font-size:16px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.wand img{transition:none}}
+@media(max-width:600px){.ordnung{gap:6px}.ordnung span{display:none}.ordnung button{padding:10px 14px}.wand{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style></head><body class="kacheln">
+<header><div><div class="kopfzeile"><h1>Stadtfilme</h1><div class="modus" role="group" aria-label="Ansicht"><button type="button" id="m-kacheln" aria-pressed="true"><span>Kacheln</span></button><button type="button" id="m-simtok" class="tokstart">SimTok</button><button type="button" id="m-kino" aria-pressed="false"><span>Jahreszeiten</span></button></div></div>
+<div class="ordnung" role="group" aria-label="Sortieren"><span>Sortieren:</span><button type="button" data-o="neu" aria-pressed="true">Neueste</button><button type="button" data-o="wer" aria-pressed="false">Figuren</button><button type="button" data-o="zeit" aria-pressed="false">Stadtzeit</button></div>
+<div class="tabs" role="tablist" aria-label="Filme nach Jahreszeit"><button type="button" role="tab" id="tab-im-winter" data-t="im-winter" aria-controls="tafel-im-winter" aria-selected="true">Winter</button><button type="button" role="tab" id="tab-im-fruehling" data-t="im-fruehling" aria-controls="tafel-im-fruehling" aria-selected="false">Frühling</button><button type="button" role="tab" id="tab-im-sommer" data-t="im-sommer" aria-controls="tafel-im-sommer" aria-selected="false">Sommer</button></div></div></header>
+<div id="kachelwand"><div></div></div>
+<div id="simtok" hidden><div id="band" tabindex="0" aria-label="SimTok, ein Film nach dem anderen"></div><button type="button" id="tonan" hidden>Ton an</button><div id="balken"></div><div id="sagt" role="status" hidden></div></div>
+<main>
+<div role="tabpanel" id="tafel-im-winter" data-t="im-winter" aria-labelledby="tab-im-winter">
+<section id="winter" data-wer="felix" data-reihe="keks" data-sim="60-12-12 17:50" data-text="Vier Pizzen, ein Lichterhaus, ein Keks."><div>
+<div class="kopf"><h2>Der Keks</h2><p>Ein Winterabend, 1:46 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time> <b class="sota">SotA</b></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<div class="wahl" role="group" aria-label="Format von „Der Keks“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
+<video controls preload="metadata" poster="winter.jpg" src="../film/winter.mp4" data-film="winter" aria-label="Der Keks"></video></div></section>
+<section id="makingof" data-wer="felix" data-reihe="keks" data-sim="60-12-28 20:00" data-text="Die Straße dreht den Keks nach. Mit sehr vielen Keksen."><div>
+<div class="kopf"><h2>Siebzehn Kekse</h2><p>Das Making-of zum Keks, 2:06 Minuten, im Hochformat</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<video class="hoch" controls preload="metadata" poster="makingof-hoch.jpg" src="../film/makingof-hoch.mp4" data-film="makingof" aria-label="Siebzehn Kekse"></video></div></section>
+<section id="winter2" data-wer="felix" data-reihe="keks" data-sim="60-12-15 18:20" data-text="Eine Pizza für fünf Leute. Da stimmt etwas nicht."><div>
+<div class="kopf"><h2>Der Keks-Mann</h2><p>Drei Tage später, 0:50 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<div class="wahl" role="group" aria-label="Format von „Der Keks-Mann“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
+<video controls preload="metadata" poster="winter2.jpg" src="../film/winter2.mp4" data-film="winter2" aria-label="Der Keks-Mann"></video></div></section>
+<section id="winter3" data-wer="felix" data-reihe="keks" data-sim="60-12-22 19:04" data-text="Das fünfte Rentier war eins zu viel."><div>
+<div class="kopf"><h2>Die Dose</h2><p>Eine Woche später, 1:33 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<div class="wahl" role="group" aria-label="Format von „Die Dose“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
+<video controls preload="metadata" poster="winter3.jpg" src="../film/winter3.mp4" data-film="winter3" aria-label="Die Dose"></video></div></section>
+</div>
+<div role="tabpanel" id="tafel-im-fruehling" data-t="im-fruehling" aria-labelledby="tab-im-fruehling" hidden>
+<section id="fruehling" data-wer="willi dana" data-reihe="specht" data-sim="60-04-10 07:50" data-text="Willi hört es klopfen und verdächtigt die Wärmepumpe."><div>
+<div class="kopf"><h2>Es klopft</h2><p>Ein Frühlingsmorgen, 1:18 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<div class="wahl" role="group" aria-label="Format von „Es klopft“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
+<video controls preload="metadata" poster="fruehling.jpg" src="../film/fruehling.mp4" data-film="fruehling" aria-label="Es klopft"></video></div></section>
+</div>
+<div role="tabpanel" id="tafel-im-sommer" data-t="im-sommer" aria-labelledby="tab-im-sommer" hidden>
+<section id="sommer" data-wer="jonas" data-reihe="zwiebel" data-sim="60-07-14 15:00" data-text="Zum Markt sind es vierhundert Meter. Das kann dauern."><div>
+<div class="kopf"><h2>Eine Zwiebel</h2><p>Ein Sommertag, 1:11 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<div class="wahl" role="group" aria-label="Format von „Eine Zwiebel“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
+<video controls preload="metadata" poster="sommer.jpg" src="../film/sommer.mp4" data-film="sommer" aria-label="Eine Zwiebel"></video></div></section>
+</div>
+</main>
+<script>{const v=[...document.querySelectorAll('video')],hoch=matchMedia('(orientation:portrait) and (max-width:700px)').matches;
+const voll=(x,an)=>{try{if(an){if(document.fullscreenElement||x.webkitDisplayingFullscreen)return;if(x.requestFullscreen)x.requestFullscreen().catch(()=>{try{x.webkitEnterFullscreen&&x.webkitEnterFullscreen()}catch(e){}});else if(x.webkitEnterFullscreen)x.webkitEnterFullscreen()}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(x.webkitDisplayingFullscreen&&x.webkitExitFullscreen)x.webkitExitFullscreen()}catch(e){}};
+const setze=(x,f)=>{const n=x.dataset.film,h=f==='hoch',lief=!x.paused;x.pause();x.classList.toggle('hoch',h);x.poster=n+(h?'-hoch':'')+'.jpg';x.src='../film/'+n+(h?'-hoch':'')+'.mp4';for(const b of x.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.f===f));if(lief)x.play()};
+for(const x of v){x.addEventListener('play',()=>{for(const y of v)if(y!==x)y.pause();voll(x,true)});x.addEventListener('ended',()=>voll(x,false));for(const b of x.parentNode.querySelectorAll('button'))b.onclick=()=>setze(x,b.dataset.f);if(hoch&&x.parentNode.querySelector('button'))setze(x,'hoch')}
+// Jeder Film steht genau einmal, als <section> weiter oben. Kacheln und SimTok lesen von dort: data-wer (Hauptfiguren), data-reihe (Geschichte), data-sim (Stadtzeit), data-nach (muss vorher gelaufen sein), data-art=werbung.
+const id=(n)=>document.getElementById(n),BASIS=document.documentElement.dataset.basis||'',LINK='https://kenaj85.github.io/stadtsimulation-demo/simtok/',WER={felix:['Felix','bringt Pizza'],dana:['Dana','repariert, was brummt'],willi:['Willi','hört alles'],jonas:['Jonas','braucht eine Zwiebel']},MON='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+const filme=[...document.querySelectorAll('main section')].map(s=>({n:s.id,titel:s.querySelector('h2').textContent,wer:(s.dataset.wer||'').split(' ').filter(Boolean),reihe:s.dataset.reihe||s.id,sim:s.dataset.sim||'',nach:(s.dataset.nach||'').split(' ').filter(Boolean),text:s.dataset.text||'',worte:(s.dataset.worte||'').split('|').filter(Boolean),werbung:s.dataset.art==='werbung',neu:s.querySelector('time').dateTime,min:(s.querySelector('.kopf p').textContent.match(/\d+:\d\d/)||[''])[0]}));
+const datum=(f)=>{const m=f.sim.match(/^(\d+)-(\d+)-(\d+) (.*)$/);return m?`${+m[3]}. ${MON[m[2]-1]} im Jahr ${m[1]}, ${m[4]} Uhr`:''},el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},bild=(src,alt='')=>{const b=el('img');b.src=src;b.alt=alt;b.decoding='async';return b};
+const name=(f)=>f.werbung?(f.wer.length?'':'Die Stadt'):f.wer.map(w=>WER[w]?WER[w][0]:w).join(' und ');
+// Kacheln
+const wand=(liste)=>{const w=el('div','wand');for(const f of liste){const b=el('button'),d=el('div');b.type='button';b.setAttribute('aria-label',`${f.titel} abspielen`);b.append(bild('kachel-'+f.n+'.jpg'));d.append(el('b','',f.titel),el('span','',f.werbung?f.text:datum(f).replace(/ im Jahr (\d+),.*$/,', Jahr $1')));b.append(d);if(f.min)b.append(el('i','',f.min));if(f.werbung)b.append(el('em','',f.reihe==='psa'?'Bürgerinfo':'Werbung'));b.onclick=()=>oeffne(f.n,true);w.append(b)}return w};
+const kopf=(t,x,b)=>{const g=el('div','gruppe'),d=el('div');if(b)g.append(bild(b));d.append(el('h2','',t));if(x)d.append(el('p','',x));g.append(d);return g};
+const ordne=(o)=>{const z=id('kachelwand').firstElementChild,g=filme.filter(f=>!f.werbung),a=filme.filter(f=>f.werbung),jung=(x,y)=>y.neu.localeCompare(x.neu)||y.sim.localeCompare(x.sim),alt=(x,y)=>x.sim.localeCompare(y.sim);z.textContent='';
+if(o==='wer')for(const w in WER){const l=g.filter(f=>f.wer.includes(w)).sort(alt);if(l.length)z.append(kopf(WER[w][0],WER[w][1],'wer-'+w+'.jpg'),wand(l))}else z.append(wand([...g].sort(o==='zeit'?alt:jung)));
+if(a.length)z.append(kopf('Werbung und Bürgerinfo','Läuft in SimTok zwischen den Filmen'),wand([...a].sort(jung)));
+for(const b of document.querySelectorAll('.ordnung button'))b.setAttribute('aria-pressed',String(b.dataset.o===o));try{localStorage.setItem('ordnung',o)}catch(e){}};
+for(const b of document.querySelectorAll('.ordnung button'))b.onclick=()=>ordne(b.dataset.o);
+// SimTok: Die Geschichten mischen sich frei, aber keine Folge läuft vor der früheren derselben Geschichte. Zwischen zwei Filmen liegt ein Stück Werbung
+const wuerfel=(l)=>l[Math.floor(Math.random()*l.length)];let kiste=[];const spot=()=>{if(!kiste.length)kiste=filme.filter(f=>f.werbung).sort(()=>Math.random()-.5);return kiste.pop()};
+const runde=(erst,zuletzt)=>{let rest=filme.filter(f=>!f.werbung);const l=[],e=filme.find(f=>f.n===erst);if(e){l.push(e);rest=rest.filter(f=>f!==e&&!e.nach.includes(f.n)&&!(f.reihe===e.reihe&&f.sim<e.sim))}
+while(rest.length){const frei=rest.filter(f=>!rest.some(g=>g!==f&&(g.reihe===f.reihe&&g.sim<f.sim||f.nach.includes(g.n)))),anders=frei.filter(f=>f.reihe!==(l.length?l[l.length-1].reihe:zuletzt));const f=wuerfel(anders.length&&Math.random()<.6?anders:frei);l.push(f);rest=rest.filter(g=>g!==f)}
+return l.flatMap(f=>{const s=f.werbung?null:spot();return s&&s!==f?[f,s]:[f]})};
+// Ein einziges Abspielfenster wandert mit: iPhones geben den Ton nur dem Element frei, das einmal angetippt wurde
+const band=id('band'),spieler=el('video'),vorab=el('video');spieler.playsInline=true;spieler.setAttribute('playsinline','');vorab.preload='auto';vorab.muted=true;let blaetter=[],jetzt=-1,ton=true,offen=false,wort=0;
+const SVG={ton:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',stumm:'<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/>',herz:'<path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9c0 6-8.5 11-8.5 11z"/>',link:'<path d="M10 14a4.5 4.5 0 0 0 6.5.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.500 4.500 0 0 0-6.500-.4l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.200-1.200"/>',wand:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'},knopf=(z,t,f)=>{const b=el('button');b.type='button';b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${SVG[z]}</svg>`;b.onclick=(e)=>{e.stopPropagation();f(b)};return b};
+let sagt=0;const sag=(t)=>{const s=id('sagt');s.textContent=t;s.hidden=false;clearTimeout(sagt);sagt=setTimeout(()=>{s.hidden=true},1800)};
+const mag=()=>{try{return JSON.parse(localStorage.getItem('herzen')||'[]')}catch(e){return[]}};
+const tonzeichen=()=>{for(const b of band.querySelectorAll('.tonknopf')){b.firstElementChild.innerHTML=SVG[ton?'ton':'stumm'];b.setAttribute('aria-label',ton?'Ton aus':'Ton an')}id('tonan').hidden=ton},stelleTon=(an)=>{ton=an;spieler.muted=!an;tonzeichen();if(an&&spieler.paused)spieler.play().catch(()=>{})};id('tonan').onclick=()=>stelleTon(true);
+const blatt=(f)=>{const b=el('article','blatt'),r=el('div','rahmen'),v=el('div','film'),u=el('div','unten'),w=el('div','wer'),l=el('div','leiste');b.film=f;v.append(bild(f.n+'-hoch.jpg'),l);
+if(f.werbung)w.append(el('span','schild',f.reihe==='psa'?'Bürgerinfo':'Werbung'));else{for(const x of f.wer)w.append(bild('wer-'+x+'.jpg'));w.append(el('span','',name(f)))}
+u.append(w,el('h2','',f.titel),el('p','',f.text));if(f.sim)u.append(el('p','',datum(f)));if(f.worte.length)u.append(el('p','wort'));
+const h=knopf('herz','Gefällt mir',(k)=>{let m=mag();const an=!m.includes(f.n);m=an?[...m,f.n]:m.filter(x=>x!==f.n);try{localStorage.setItem('herzen',JSON.stringify(m))}catch(e){}for(const y of blaetter)if(y.film===f)y.herz.setAttribute('aria-pressed',String(an))}),t=knopf('ton','Ton aus',()=>stelleTon(!ton));h.setAttribute('aria-pressed',String(mag().includes(f.n)));b.herz=h;t.className='tonknopf';
+l.onclick=(e)=>e.stopPropagation();l.append(t,h,knopf('link','Link kopieren',()=>{const a=LINK+(f.werbung?'':'#simtok-'+f.n);(navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(()=>sag('Link kopiert'),()=>sag(a.replace('https://','')))}),knopf('wand','Alle Filme als Kacheln',()=>{location.hash='kacheln'}));
+v.onclick=()=>{if(!ton&&!id('tonan').hidden)return stelleTon(true);if(spieler.paused)spieler.play().catch(()=>{});else spieler.pause()};r.append(v,u);b.append(r);b.platz=v;band.append(b);blaetter.push(b);blick.observe(b);return b};
+const start=()=>{spieler.muted=!ton;spieler.play().catch((e)=>{if(e.name!=='NotAllowedError'||spieler.muted)return;ton=false;spieler.muted=true;tonzeichen();spieler.play().catch(()=>{})})};
+const nachschub=(erst)=>{const z=blaetter.length?blaetter[blaetter.length-1].film.reihe:'';for(const f of runde(erst,z))blatt(f);tonzeichen()};
+const aktiv=(i)=>{if(i===jetzt||!offen)return;jetzt=i;const b=blaetter[i],f=b.film;b.platz.append(spieler);spieler.src=BASIS+f.n+'-hoch.mp4';wort=0;start();if(i>blaetter.length-4)nachschub();const n=blaetter[i+1].film;vorab.src=BASIS+n.n+'-hoch.mp4';id('balken').style.width='0'};
+const blick=new IntersectionObserver((l)=>{for(const x of l)if(x.isIntersecting)aktiv(blaetter.indexOf(x.target))},{root:band,threshold:.6});
+const geh=(d)=>{const b=blaetter[Math.max(0,jetzt+d)];if(b)band.scrollTo({top:b.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+spieler.onended=()=>geh(1);spieler.onplay=()=>{for(const y of v)y.pause()};spieler.ontimeupdate=()=>{if(spieler.duration)id('balken').style.width=100*spieler.currentTime/spieler.duration+'%';const b=blaetter[jetzt],k=b&&b.querySelector('.wort');if(k){const l=b.film.worte,t=spieler.currentTime-4,n=Math.floor(t/7),an=t>0&&n<l.length&&t%7<5.500;k.textContent=an?l[n]:''}};
+addEventListener('keydown',(e)=>{if(!offen)return;const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();geh(d)}else if(e.key==='Escape')location.hash='kacheln';else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();blaetter[jetzt].platz.click()}});
+document.addEventListener('visibilitychange',()=>{if(!offen)return;if(document.hidden)spieler.pause();else spieler.play().catch(()=>{})});
+const oeffne=(erst,tipp)=>{offen=true;band.textContent='';blaetter=[];jetzt=-1;kiste=[];id('simtok').hidden=false;document.body.style.overflow='hidden';const w=filme.find(f=>f.n===erst&&f.werbung);if(w)blatt(w);nachschub(w?'':erst);band.scrollTop=0;aktiv(0);band.focus({preventScroll:true});if(tipp){const z='simtok'+(erst?'-'+erst:'');if(location.hash!=='#'+z){still=true;location.hash=z}}},schliesse=()=>{if(!offen)return;offen=false;spieler.pause();spieler.removeAttribute('src');vorab.removeAttribute('src');id('simtok').hidden=true;document.body.style.overflow=''};
+// Die Adresse merkt sich die Ansicht: #kacheln, #simtok, #simtok-winter, #im-sommer; die Kennung eines Films (#winter3) öffnet ihn in seiner Jahreszeit
+let still=false;const tabs=[...document.querySelectorAll('[role=tab]')],zeige=(n)=>{const k=n==='kacheln';for(const t of tabs){const an=t.dataset.t===n,p=id(t.getAttribute('aria-controls'));t.setAttribute('aria-selected',String(an));t.tabIndex=an?0:-1;p.hidden=!an;if(!an)for(const x of p.querySelectorAll('video'))x.pause()}document.body.className=n;document.querySelector('.tabs').hidden=k;document.querySelector('.ordnung').hidden=!k;id('kachelwand').hidden=!k;id('m-kacheln').setAttribute('aria-pressed',String(k));id('m-kino').setAttribute('aria-pressed',String(!k))};
+const lies=()=>{if(still){still=false;return}const h=location.hash.slice(1)||document.documentElement.dataset.start||'kacheln';if(h.startsWith('simtok'))return oeffne(h.slice(7));schliesse();const s=id(h),p=s&&s.closest('[role=tabpanel]');zeige(p?p.dataset.t:tabs.some(t=>t.dataset.t===h)?h:'kacheln');if(p)s.scrollIntoView()};
+tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.t};t.onkeydown=(e)=>{const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(j===undefined)return;e.preventDefault();const z=tabs[(j+tabs.length)%tabs.length];z.focus();z.click()}});
+id('m-kacheln').onclick=()=>{location.hash='kacheln'};id('m-simtok').onclick=()=>oeffne('',true);id('m-kino').onclick=()=>{location.hash=tabs[0].dataset.t};
+let o='neu';try{o=localStorage.getItem('ordnung')||o}catch(e){}zeige('kacheln');ordne(['neu','wer','zeit'].includes(o)?o:'neu');addEventListener('hashchange',lies);lies()
+}</script>
+</body></html>
