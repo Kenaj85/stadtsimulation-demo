@@ -61,6 +61,8 @@ function zeige(hoch) {
   const t = film.currentTime, lief = !film.paused;
   document.body.classList.toggle("hoch", hoch); dreh.textContent = hoch ? "Querformat" : "Hochformat"; fehlt.hidden = true; film.controls = true;
   film.src = "../winter" + (hoch ? "-hoch" : "") + ".mp4";
+  film.querySelector("track")?.remove(); // Die hochkante Fassung trägt die Schrift im Bild, die breite bietet sie zum Zuschalten
+  if (!hoch) { const spur = document.createElement("track"); spur.kind = "subtitles"; spur.srclang = "de"; spur.label = "Deutsch"; spur.src = "../winter.vtt"; film.append(spur); }
   film.onloadedmetadata = () => { if (t && t < film.duration - 1) film.currentTime = t; if (lief) film.play().catch(() => {}); };
 }
 film.onerror = () => { fehlt.hidden = false; film.controls = false; film.removeAttribute("src"); film.load(); };
