@@ -58,6 +58,7 @@ body.im-werbung,section[data-art=werbung]{background:light-dark(#ecb93c,#3b2c05)
 .wand .sota{display:inline-block;margin:8px 0 0;padding:4px 9px;border:0;border-radius:6px;font:600 14px/1.2 Figtree,sans-serif;background:#8fd694;color:#0c2413;white-space:normal}.wand .sota.offen{background:#0009;color:#fff;box-shadow:inset 0 0 0 1px #fff9}
 .legende{font-size:16px;margin-top:10px}body:not(.kacheln) .legende{display:none}
 .wand i{position:absolute;top:10px;right:10px;font:600 14px/1 Figtree,sans-serif;background:#000a;border-radius:6px;padding:5px 7px}
+.wand [data-roh] em{background:#fff;color:#16261f}.wand video{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0;object-fit:contain}.wand article{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
 .wand em{position:absolute;top:10px;left:10px;font:600 14px/1 Figtree,sans-serif;background:#ecb93c;color:#16261f;border-radius:6px;padding:5px 7px}
 [hidden]{display:none!important}
 #simtok{position:fixed;inset:0;background:#07100c;color:#fff;z-index:9}
@@ -82,49 +83,49 @@ body.im-werbung,section[data-art=werbung]{background:light-dark(#ecb93c,#3b2c05)
 <header><div><div class="kopfzeile"><h1>Stadtfilme</h1><div class="modus" role="group" aria-label="Ansicht"><button type="button" id="m-kacheln" aria-pressed="true"><span>Kacheln</span></button><button type="button" id="m-simtok" class="tokstart">SimTok</button><button type="button" id="m-kino" aria-pressed="false"><span>Jahreszeiten</span></button></div></div>
 <div class="ordnung" role="group" aria-label="Sortieren"><span>Sortieren:</span><button type="button" data-o="neu" aria-pressed="true">Neueste</button><button type="button" data-o="wer" aria-pressed="false">Figuren</button><button type="button" data-o="zeit" aria-pressed="false">Stadtzeit</button></div>
 <p class="legende">SotA heißt: Bild, Ton und Text sind auf dem letzten Stand. Sonst steht auf der Kachel, was noch neu kommt.</p>
-<div class="tabs" role="tablist" aria-label="Filme nach Jahreszeit"><button type="button" role="tab" id="tab-im-winter" data-t="im-winter" aria-controls="tafel-im-winter" aria-selected="true">Winter</button><button type="button" role="tab" id="tab-im-fruehling" data-t="im-fruehling" aria-controls="tafel-im-fruehling" aria-selected="false">Frühling</button><button type="button" role="tab" id="tab-im-sommer" data-t="im-sommer" aria-controls="tafel-im-sommer" aria-selected="false">Sommer</button><button type="button" role="tab" id="tab-im-werbung" data-t="im-werbung" aria-controls="tafel-im-werbung" aria-selected="false">Werbung</button></div></div></header>
+<div class="tabs" role="tablist" aria-label="Filme nach Jahreszeit"><button type="button" role="tab" id="tab-im-winter" data-tab="im-winter" aria-controls="tafel-im-winter" aria-selected="true">Winter</button><button type="button" role="tab" id="tab-im-fruehling" data-tab="im-fruehling" aria-controls="tafel-im-fruehling" aria-selected="false">Frühling</button><button type="button" role="tab" id="tab-im-sommer" data-tab="im-sommer" aria-controls="tafel-im-sommer" aria-selected="false">Sommer</button><button type="button" role="tab" id="tab-im-werbung" data-tab="im-werbung" aria-controls="tafel-im-werbung" aria-selected="false">Werbung</button></div></div></header>
 <div id="kachelwand"><div></div></div>
 <div id="simtok" hidden><div id="band" tabindex="0" aria-label="SimTok, ein Film nach dem anderen"></div><button type="button" id="tonan" hidden>Ton an</button><div id="balken"></div><div id="sagt" role="status" hidden></div></div>
 <main>
-<div role="tabpanel" id="tafel-im-winter" data-t="im-winter" aria-labelledby="tab-im-winter">
-<section id="winter" data-offen="" data-worte="Kurt: Und der Teig?|Greta: Von oben war das zu hell." data-wer="felix" data-reihe="keks" data-sim="60-12-12 17:50" data-text="Vier Pizzen, ein Lichterhaus, ein Keks."><div>
-<div class="kopf"><h2>Der Keks</h2><p>Ein Winterabend, 1:48 Minuten</p></div>
-<p class="stand"><span>Hochformat <time datetime="2027-01-01T07:00+01:00">01.01.2027, 07:00 Uhr</time></span><span>Querformat <time datetime="2027-01-01T07:55+01:00">01.01.2027, 07:55 Uhr</time></span></p>
+<div role="tabpanel" id="tafel-im-winter" data-tab="im-winter" aria-labelledby="tab-im-winter">
+<section id="winter" data-offen="Querformat" data-worte="Kurt: Und der Teig?|Greta: Von oben war das zu hell." data-wer="felix" data-reihe="keks" data-sim="60-12-12 17:50" data-text="Vier Pizzen, ein Lichterhaus, ein Keks."><div>
+<div class="kopf"><h2>Der Keks</h2><p>Ein Winterabend, 1:47 Minuten</p></div>
+<p class="stand"><span>Hochformat <time datetime="2027-01-01T18:36+01:00"></time></span><span>Querformat <time datetime="2027-01-01T07:55+01:00"></time></span></p>
 <div class="wahl" role="group" aria-label="Format von „Der Keks“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
 <video controls preload="metadata" poster="winter.jpg" src="../film/winter.mp4" data-film="winter" data-vtt="de" aria-label="Der Keks"></video></div></section>
 <section id="makingof" data-offen="Bild, Ton, Text" data-wer="felix" data-reihe="keks" data-sim="60-12-28 20:00" data-text="Die Straße dreht den Keks nach. Mit sehr vielen Keksen."><div>
 <div class="kopf"><h2>Siebzehn Kekse</h2><p>Das Making-of zum Keks, 2:06 Minuten, im Hochformat</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00"></time></span></p>
 <video class="hoch" controls preload="metadata" poster="makingof-hoch.jpg" src="../film/makingof-hoch.mp4" data-film="makingof" aria-label="Siebzehn Kekse"></video></div></section>
 <section id="winter2" data-offen="Bild, Ton" data-worte="Tim: ICH HAB IHN ZUERST GESEHEN!|Nadja: Steht auf meiner Liste: Er kommt wieder." data-wer="felix" data-reihe="keks" data-sim="60-12-15 18:20" data-text="Eine Pizza für fünf Leute. Da stimmt etwas nicht."><div>
 <div class="kopf"><h2>Der Keks-Mann</h2><p>Drei Tage später, 0:50 Minuten</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00"></time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00"></time></span></p>
 <div class="wahl" role="group" aria-label="Format von „Der Keks-Mann“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
 <video controls preload="metadata" poster="winter2.jpg" src="../film/winter2.mp4" data-film="winter2" aria-label="Der Keks-Mann"></video></div></section>
 <section id="winter3" data-offen="Bild, Ton" data-worte="Greta: Endlich dunkel. Hat leider nicht gehalten.|Gustav: Die nächste Schnur reicht. Bestimmt." data-wer="felix" data-reihe="keks" data-sim="60-12-22 19:04" data-text="Das fünfte Rentier war eins zu viel."><div>
 <div class="kopf"><h2>Die Dose</h2><p>Eine Woche später, 1:33 Minuten</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00"></time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00"></time></span></p>
 <div class="wahl" role="group" aria-label="Format von „Die Dose“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
 <video controls preload="metadata" poster="winter3.jpg" src="../film/winter3.mp4" data-film="winter3" aria-label="Die Dose"></video></div></section>
 </div>
-<div role="tabpanel" id="tafel-im-fruehling" data-t="im-fruehling" aria-labelledby="tab-im-fruehling" hidden>
+<div role="tabpanel" id="tafel-im-fruehling" data-tab="im-fruehling" aria-labelledby="tab-im-fruehling" hidden>
 <section id="fruehling" data-offen="Bild, Ton, Text" data-worte="Willi: Ich hab die Pumpe nie verdächtigt.|Greta: Bei uns klopft nur Gustav." data-wer="willi dana" data-reihe="specht" data-sim="60-04-10 07:50" data-text="Willi hört es klopfen und verdächtigt die Wärmepumpe."><div>
 <div class="kopf"><h2>Es klopft</h2><p>Ein Frühlingsmorgen, 1:18 Minuten</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00"></time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00"></time></span></p>
 <div class="wahl" role="group" aria-label="Format von „Es klopft“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
 <video controls preload="metadata" poster="fruehling.jpg" src="../film/fruehling.mp4" data-film="fruehling" aria-label="Es klopft"></video></div></section>
 </div>
-<div role="tabpanel" id="tafel-im-sommer" data-t="im-sommer" aria-labelledby="tab-im-sommer" hidden>
+<div role="tabpanel" id="tafel-im-sommer" data-tab="im-sommer" aria-labelledby="tab-im-sommer" hidden>
 <section id="sommer" data-offen="Bild, Ton" data-worte="Fatma: Nein, Jonas. Im Dreierpack gibt es die nicht.|Clara: Und wer hat ihr bitte Futter gegeben?" data-wer="jonas" data-reihe="zwiebel" data-sim="60-07-14 15:00" data-text="Zum Markt sind es vierhundert Meter. Das kann dauern."><div>
 <div class="kopf"><h2>Eine Zwiebel</h2><p>Ein Sommertag, 1:11 Minuten</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00">31.12.2026, 04:17 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T04:17+01:00"></time></span><span>Querformat <time datetime="2026-12-31T04:17+01:00"></time></span></p>
 <div class="wahl" role="group" aria-label="Format von „Eine Zwiebel“"><button type="button" data-f="hoch" aria-pressed="false">Hochformat</button><button type="button" data-f="quer" aria-pressed="true">Querformat</button></div>
 <video controls preload="metadata" poster="sommer.jpg" src="../film/sommer.mp4" data-film="sommer" aria-label="Eine Zwiebel"></video></div></section>
 </div>
-<div role="tabpanel" id="tafel-im-werbung" data-t="im-werbung" aria-labelledby="tab-im-werbung" hidden>
+<div role="tabpanel" id="tafel-im-werbung" data-tab="im-werbung" aria-labelledby="tab-im-werbung" hidden>
 <section id="werbungki" data-offen="Bild" data-art="werbung" data-reihe="werbung" data-text="Kim macht Pizza. Die Belege machen, was sie wollen."><div>
 <div class="kopf"><h2>Der Schuhkarton</h2><p>Werbung der Stadtwerke, 0:24 Minuten, im Hochformat</p></div>
-<p class="stand"><span>Hochformat <time datetime="2026-12-31T19:57+01:00">31.12.2026, 19:57 Uhr</time></span></p>
+<p class="stand"><span>Hochformat <time datetime="2026-12-31T19:57+01:00"></time></span></p>
 <video class="hoch" controls preload="metadata" poster="werbungki-hoch.jpg" src="../film/werbungki-hoch.mp4" data-film="werbungki" aria-label="Der Schuhkarton"></video></div></section>
 </div>
 </main>
@@ -136,6 +137,8 @@ const setze=(x,f)=>{const n=x.dataset.film,h=f==='hoch',lief=!x.paused;x.pause()
 for(const x of v){spur(x,false);x.addEventListener('play',()=>{for(const y of v)if(y!==x)y.pause();voll(x,true)});x.addEventListener('ended',()=>voll(x,false));for(const b of x.parentNode.querySelectorAll('button'))b.onclick=()=>setze(x,b.dataset.f);if(hoch&&x.parentNode.querySelector('button'))setze(x,'hoch')}
 // Jeder Film steht genau einmal, als <section> weiter oben. Kacheln und SimTok lesen von dort: data-wer (Hauptfiguren), data-reihe (Geschichte), data-sim (Stadtzeit), data-nach (muss vorher gelaufen sein), data-art=werbung, data-offen (was der Fassung zum letzten Stand noch fehlt: Bild, Ton, Text; leer heißt SotA, fehlt die Angabe, gilt der Film als ungeprüft).
 const id=(n)=>document.getElementById(n),BASIS=document.documentElement.dataset.basis||'',LINK='https://kenaj85.github.io/stadtsimulation-demo/simtok/',WER={felix:['Felix','bringt Pizza'],dana:['Dana','repariert, was brummt'],willi:['Willi','hört alles'],jonas:['Jonas','braucht eine Zwiebel']},MON='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+// Der Zeitpunkt steht einmal, im Merkmal datetime; was man liest, macht die Seite daraus
+for(const z of document.querySelectorAll('time:empty')){const[,j,m,t,u]=z.dateTime.match(/(\d+)-(\d+)-(\d+)T(\d+:\d+)/);z.textContent=`${t}.${m}.${j}, ${u} Uhr`}
 const filme=[...document.querySelectorAll('main section')].map(s=>({n:s.id,titel:s.querySelector('h2').textContent,wer:(s.dataset.wer||'').split(' ').filter(Boolean),reihe:s.dataset.reihe||s.id,sim:s.dataset.sim||'',nach:(s.dataset.nach||'').split(' ').filter(Boolean),text:s.dataset.text||'',worte:(s.dataset.worte||'').split('|').filter(Boolean),werbung:s.dataset.art==='werbung',offen:s.dataset.offen,neu:s.querySelector('time').dateTime,min:(s.querySelector('.kopf p').textContent.match(/\d+:\d\d/)||[''])[0]}));
 const datum=(f)=>{const m=f.sim.match(/^(\d+)-(\d+)-(\d+) (.*)$/);return m?`${+m[3]}. ${MON[m[2]-1]}, ${m[4]} Uhr`:''},el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},bild=(src,alt='')=>{const b=el('img');b.src=src;b.alt=alt;b.decoding='async';return b};
 const name=(f)=>f.werbung?(f.wer.length?'':'Die Stadt'):f.wer.map(w=>WER[w]?WER[w][0]:w).join(' und ');
@@ -151,6 +154,8 @@ const ordne=(o)=>{const z=id('kachelwand').firstElementChild,g=filme.filter(f=>!
 if(o==='wer')for(const w in WER){const l=g.filter(f=>f.wer.includes(w)).sort(alt);if(l.length)z.append(kopf(WER[w][0],WER[w][1],'wer-'+w+'.jpg'),wand(l))}else z.append(wand([...g].sort(o==='zeit'?alt:jung)));
 if(a.length)z.append(kopf('Werbung und Bürgerinfo','Läuft in SimTok zwischen den Filmen'),wand([...a].sort(jung)));
 for(const b of document.querySelectorAll('.ordnung button'))b.setAttribute('aria-pressed',String(b.dataset.o===o));merke('ordnung',o)};
+// Schneideraum: Der Film lädt erst beim Antippen und läuft in seiner Kachel; SimTok und Jahreszeiten kennen ihn nicht
+for(const b of document.querySelectorAll('[data-roh]'))b.onclick=()=>{const x=el('video');x.controls=true;x.playsInline=true;x.setAttribute('playsinline','');x.setAttribute('aria-label',b.getAttribute('aria-label').replace(' abspielen',''));x.src='roh-'+b.dataset.roh+'.mp4';x.onplay=()=>{for(const y of document.querySelectorAll('video'))if(y!==x)y.pause()};const a=el('article');a.append(x);b.replaceWith(a);x.play().catch(()=>{})};
 for(const b of document.querySelectorAll('.ordnung button'))b.onclick=()=>ordne(b.dataset.o);
 // SimTok: Die Geschichten mischen sich frei, aber keine Folge läuft vor der früheren derselben Geschichte. Die Werbung liegt gleichmäßig dazwischen, jeder Spot höchstens einmal je Runde
 const wuerfel=(l)=>l[Math.floor(Math.random()*l.length)];
@@ -180,10 +185,10 @@ addEventListener('keydown',(e)=>{if(!offen)return;const d={ArrowDown:1,ArrowRigh
 document.addEventListener('visibilitychange',()=>{if(!offen)return;if(document.hidden)spieler.pause();else spieler.play().catch(()=>{})});
 const oeffne=(erst,tipp)=>{offen=true;band.textContent='';blaetter=[];jetzt=-1;id('simtok').hidden=false;document.body.style.overflow='hidden';const w=filme.find(f=>f.n===erst&&f.werbung);if(w)blatt(w);nachschub(w?'':erst);band.scrollTop=0;aktiv(0);band.focus({preventScroll:true});if(tipp){const z='simtok'+(erst?'-'+erst:'');if(location.hash!=='#'+z){still=true;location.hash=z}}},schliesse=()=>{if(!offen)return;offen=false;spieler.pause();spieler.removeAttribute('src');vorab.removeAttribute('src');id('simtok').hidden=true;document.body.style.overflow=''};
 // Die Adresse merkt sich die Ansicht: #kacheln, #simtok, #simtok-winter, #im-sommer; die Kennung eines Films (#winter3) öffnet ihn in seiner Jahreszeit
-let still=false;const tabs=[...document.querySelectorAll('[role=tab]')],zeige=(n)=>{const k=n==='kacheln';for(const t of tabs){const an=t.dataset.t===n,p=id(t.getAttribute('aria-controls'));t.setAttribute('aria-selected',String(an));t.tabIndex=an?0:-1;p.hidden=!an;if(!an)for(const x of p.querySelectorAll('video'))x.pause()}document.body.className=n;document.querySelector('.tabs').hidden=k;document.querySelector('.ordnung').hidden=!k;id('kachelwand').hidden=!k;id('m-kacheln').setAttribute('aria-pressed',String(k));id('m-kino').setAttribute('aria-pressed',String(!k))};
-const lies=()=>{if(still){still=false;return}const h=location.hash.slice(1)||document.documentElement.dataset.start||'kacheln';if(h.startsWith('simtok'))return oeffne(h.slice(7));schliesse();const s=id(h),p=s&&s.closest('[role=tabpanel]');zeige(p?p.dataset.t:tabs.some(t=>t.dataset.t===h)?h:'kacheln');if(p)s.scrollIntoView()};
-tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.t};t.onkeydown=(e)=>{const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(j===undefined)return;e.preventDefault();const z=tabs[(j+tabs.length)%tabs.length];z.focus();z.click()}});
-id('m-kacheln').onclick=()=>{location.hash='kacheln'};id('m-simtok').onclick=()=>oeffne('',true);id('m-kino').onclick=()=>{location.hash=tabs[0].dataset.t};
+let still=false;const tabs=[...document.querySelectorAll('[role=tab]')],zeige=(n)=>{const k=n==='kacheln';for(const t of tabs){const an=t.dataset.tab===n,p=id(t.getAttribute('aria-controls'));t.setAttribute('aria-selected',String(an));t.tabIndex=an?0:-1;p.hidden=!an;if(!an)for(const x of p.querySelectorAll('video'))x.pause()}if(!k)for(const x of id('kachelwand').querySelectorAll('video'))x.pause();document.body.className=n;document.querySelector('.tabs').hidden=k;document.querySelector('.ordnung').hidden=!k;id('kachelwand').hidden=!k;id('m-kacheln').setAttribute('aria-pressed',String(k));id('m-kino').setAttribute('aria-pressed',String(!k))};
+const lies=()=>{if(still){still=false;return}const h=location.hash.slice(1)||document.documentElement.dataset.start||'kacheln';if(h.startsWith('simtok'))return oeffne(h.slice(7));schliesse();const s=id(h),p=s&&s.closest('[role=tabpanel]');zeige(p?p.dataset.tab:tabs.some(t=>t.dataset.tab===h)?h:'kacheln');if(p)s.scrollIntoView()};
+tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.tab};t.onkeydown=(e)=>{const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(j===undefined)return;e.preventDefault();const z=tabs[(j+tabs.length)%tabs.length];z.focus();z.click()}});
+id('m-kacheln').onclick=()=>{location.hash='kacheln'};id('m-simtok').onclick=()=>oeffne('',true);id('m-kino').onclick=()=>{location.hash=tabs[0].dataset.tab};
 const los=()=>{const o=weiss('ordnung','neu');zeige('kacheln');ordne(['neu','wer','zeit'].includes(o)?o:'neu');addEventListener('hashchange',lies);lies()};
 // Höchstens 1,5 s warten: Die Filme belegen sonst alle Leitungen, und SimTok bliebe leer
 if(BASIS)Promise.race([import('../gedaechtnis.js').then(m=>{G=m.gedaechtnis();M=m}).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]).then(los);else los()
