@@ -1,0 +1,21 @@
+{
+ "name": "Siebzehn Kekse",
+ "short_name": "17 Kekse",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "/stadtsimulation-demo/",
+ "display": "standalone",
+ "background_color": "#ecb93c",
+ "icons": [
+  {
+   "src": "/stadtsimulation-demo/simtok/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/stadtsimulation-demo/simtok/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
